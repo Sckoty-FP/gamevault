@@ -1,16 +1,20 @@
 package com.eliasb.gamevault.demo.catalogo;
 
 import com.eliasb.gamevault.demo.catalogo.dto.VideojuegoCreateDTO;
+import com.eliasb.gamevault.demo.catalogo.dto.VideojuegoFiltroDTO;
 import com.eliasb.gamevault.demo.catalogo.dto.VideojuegoResponseDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.data.domain.Page;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
+import org.springframework.data.domain.Pageable;
 import java.util.List;
 
 @RestController
@@ -19,21 +23,6 @@ import java.util.List;
 public class VideojuegoController {
     private final VideojuegoService videojuegoService;
 
-    @Operation(summary = "Listar todos los videojuegos")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Lista de videojuegos (puede estar vacía)")
-    })
-    @GetMapping
-    public ResponseEntity<List<VideojuegoResponseDTO>>
-    getAll() {
-        return ResponseEntity.ok(
-                videojuegoService.findAll());
-    }
-    @Operation(summary = "Obtener un videojuego por su id")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Videojuego encontrado"),
-            @ApiResponse(responseCode = "404", description = "No existe ningún videojuego con ese id")
-    })
     @GetMapping("/{id}")
     public ResponseEntity<VideojuegoResponseDTO> getById(@PathVariable Long id) {
         return ResponseEntity.ok(videojuegoService.findById(id));
@@ -74,5 +63,17 @@ public class VideojuegoController {
             @PathVariable Long id) {
         videojuegoService.delete(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @Operation(summary = "Listar videojuegos, con filtros opcionales y paginación")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Página de videojuegos que cumplen los filtros indicados (puede estar vacía)")
+    })
+    @GetMapping
+    public ResponseEntity<Page<VideojuegoResponseDTO>> getAll(
+            @ParameterObject @ModelAttribute VideojuegoFiltroDTO filtro,
+            @ParameterObject @PageableDefault(size = 5) Pageable pageable
+    ) {
+        return ResponseEntity.ok(videojuegoService.findAllPaginated(filtro, pageable));
     }
 }

@@ -1,14 +1,17 @@
 package com.eliasb.gamevault.demo.catalogo;
 
 import com.eliasb.gamevault.demo.catalogo.dto.VideojuegoCreateDTO;
+import com.eliasb.gamevault.demo.catalogo.dto.VideojuegoFiltroDTO;
 import com.eliasb.gamevault.demo.catalogo.dto.VideojuegoResponseDTO;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.data.domain.Pageable;
 
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -23,13 +26,6 @@ public class VideojuegoService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Videojuego no encontrado"));
     }
 
-    @Transactional(readOnly = true)
-    public List<VideojuegoResponseDTO> findAll() {
-        return videojuegoRepository.findAll()
-                .stream()
-                .map(this::mapToDTO)
-                .toList();
-    }
 
     @Transactional
     public VideojuegoResponseDTO create(VideojuegoCreateDTO dto) {
@@ -73,4 +69,15 @@ public class VideojuegoService {
         );
     }
 
+    @Transactional(readOnly = true)
+    public Page<VideojuegoResponseDTO> findAllPaginated(VideojuegoFiltroDTO filtro, Pageable pageable) {
+        Specification<Videojuego> spec = Specification
+                .where(VideojuegoSpecifications.tituloContiene(filtro.titulo()))
+                .and(VideojuegoSpecifications.precioMayorOIgualA(filtro.precioMin()))
+                .and(VideojuegoSpecifications.precioMenorOIgualA(filtro.precioMax()))
+                .and(VideojuegoSpecifications.perteneceAlEstudio(filtro.estudioId()));
+
+        return videojuegoRepository.findAll(spec, pageable)
+                .map(this::mapToDTO);
+    }
 }

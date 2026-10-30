@@ -1,4 +1,7 @@
 spring:
+  sql:
+    init:
+      mode: always
   config:
     activate:
       on-profile: dev
@@ -7,6 +10,7 @@ spring:
     username: gamevault_user
     password: password123
   jpa:
+    defer-datasource-initialization: true
     hibernate:
       ddl-auto: update
     show-sql: true
@@ -14,3 +18,4 @@ springdoc:
   swagger-ui:
     path: /documentacion
     operations-sorter: method
+
