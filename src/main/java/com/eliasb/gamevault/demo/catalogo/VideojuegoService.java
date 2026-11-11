@@ -12,7 +12,6 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.data.domain.Pageable;
 
-import java.util.List;
 
 
 @Service
@@ -82,6 +81,7 @@ public class VideojuegoService {
         return videojuegoRepository.findAll(spec, pageable)
                 .map(this::mapToDTO);
     }
+<<<<<<< HEAD
     @Transactional(readOnly = true)
     public List<VideojuegoResponseDTO> buscarPorEstudio(String nombreEstudio) {
         return videojuegoRepository.buscarPorNombreDeEstudio(nombreEstudio).stream()
@@ -92,4 +92,6 @@ public class VideojuegoService {
     public int aplicarDescuento(Long estudioId) {
         return videojuegoRepository.aplicarDescuento(estudioId);
     }
+=======
+>>>>>>> 9589044db90ee604e0afed6c2d01c0b2d69d347e
 }
