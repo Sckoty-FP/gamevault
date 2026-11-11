@@ -1,6 +1,8 @@
 package com.eliasb.gamevault.demo.catalogo;
 
 import com.eliasb.gamevault.demo.catalogo.dto.EstudioCreateDTO;
+import com.eliasb.gamevault.demo.catalogo.dto.EstudioRankingConPosicionDTO;
+import com.eliasb.gamevault.demo.catalogo.dto.EstudioRankingDTO;
 import com.eliasb.gamevault.demo.catalogo.dto.EstudioResponseDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -53,5 +55,22 @@ public class EstudioService {
         return new EstudioResponseDTO(
                 e.getId(), e.getNombre(), e.getPais()
         );
+    }
+    @Transactional(readOnly = true)
+    public List<EstudioRankingDTO> obtenerRanking() {
+        return estudioRepository.rankingPorNumeroDeVideojuegos()
+                .stream()
+                .map(e -> new EstudioRankingDTO(e.getNombre(), e.getVideojuegos().size()))
+                .toList();
+    }
+    @Transactional(readOnly = true)
+    public List<EstudioRankingConPosicionDTO> obtenerRankingConPosicion() {
+        return estudioRepository.rankingConPosicion().stream()
+                        .map(fila -> new EstudioRankingConPosicionDTO(
+                                (String) fila[1],
+                                ((Number) fila[4]).intValue(),
+                                ((Number) fila[3]).intValue()
+                        ))
+                .toList();
     }
 }
