@@ -77,7 +77,6 @@ public class VideojuegoController {
     ) {
         return ResponseEntity.ok(videojuegoService.findAllPaginated(filtro, pageable));
     }
-<<<<<<< HEAD
     @Operation(summary = "Listar los videojuegos publicados por un estudio, buscando por su nombre exacto")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Videojuegos del estudio indicado (vacía si no tiene ninguno, o si el nombre no existe)")
@@ -95,6 +94,4 @@ public class VideojuegoController {
         int actualizados = videojuegoService.aplicarDescuento(estudioId);
         return ResponseEntity.ok(Map.of("videojuegosActualizados", actualizados));
     }
-=======
->>>>>>> 9589044db90ee604e0afed6c2d01c0b2d69d347e
 }

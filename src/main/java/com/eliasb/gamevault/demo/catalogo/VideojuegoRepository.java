@@ -2,7 +2,6 @@ package com.eliasb.gamevault.demo.catalogo;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
-<<<<<<< HEAD
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -27,11 +26,3 @@ public interface VideojuegoRepository extends
 
 
 
-=======
-
-
-public interface VideojuegoRepository extends
-        JpaRepository<Videojuego, Long>,
-        JpaSpecificationExecutor<Videojuego> {
-}
->>>>>>> 9589044db90ee604e0afed6c2d01c0b2d69d347e
