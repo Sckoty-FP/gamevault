@@ -4,6 +4,7 @@ import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.Map;
 
 
 public record VideojuegoCreateDTO(
@@ -21,7 +22,9 @@ public record VideojuegoCreateDTO(
 
         @NotNull(message = "El id del video juego debe ser obligatorio ")
         @Positive(message = "El id del video juego debe ser positivo")
-        Long estudioId
+        Long estudioId,
+
+        Map<String, Object>detallesPlataforma
 ) {}
 
 

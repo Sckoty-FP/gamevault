@@ -15,6 +15,7 @@ import org.springframework.data.domain.PageImpl;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
@@ -38,7 +39,7 @@ class VideojuegoControllerTest {
 
     @Test
     void getAll_DebeDevolverVideojuegosPaginados() throws Exception {
-        var dto = new VideojuegoResponseDTO(1L, "Hades", new BigDecimal("24.99"), LocalDate.of(2020, 9, 17), "Supergiant Games");
+        var dto = new VideojuegoResponseDTO(1L, "Hades", new BigDecimal("24.99"), LocalDate.of(2020, 9, 17), "Supergiant Games", Map.of());
         Page<VideojuegoResponseDTO> pagina = new PageImpl<>(List.of(dto));
 
         when(videojuegoService.findAllPaginated(any(), any())).thenReturn(pagina);
@@ -59,7 +60,7 @@ class VideojuegoControllerTest {
 
     @Test
     void create_DebeDevolver201() throws Exception {
-        var respuesta = new VideojuegoResponseDTO(1L, "Hades", new BigDecimal(24.99), LocalDate.of(2020, 9, 17), "Supergiant Games");
+        var respuesta = new VideojuegoResponseDTO(1L, "Hades", new BigDecimal(24.99), LocalDate.of(2020, 9, 17), "Supergiant Games", Map.of());
         when(videojuegoService.create(any())).thenReturn(respuesta);
         String json = """
             {
@@ -76,7 +77,7 @@ class VideojuegoControllerTest {
     }
     @Test
     void update_DebeDevolver200() throws Exception {
-        var respuesta = new VideojuegoResponseDTO(1L, "Hades", new BigDecimal("24.99"), LocalDate.of(2020, 9, 17), "Supergiant Games");
+        var respuesta = new VideojuegoResponseDTO(1L, "Hades", new BigDecimal("24.99"), LocalDate.of(2020, 9, 17), "Supergiant Games", Map.of());
         when(videojuegoService.update(eq(1L), any())).thenReturn(respuesta);
         String json = """
             {
