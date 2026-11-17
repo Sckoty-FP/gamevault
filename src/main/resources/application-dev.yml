@@ -1,10 +1,11 @@
 spring:
   sql:
     init:
-      mode: always
+      mode: never
   config:
     activate:
       on-profile: dev
+    import: "optional:application-dev-local.yml"
   datasource:
     url: jdbc:postgresql://postgres:5432/gamevault_db
     username: gamevault_user
