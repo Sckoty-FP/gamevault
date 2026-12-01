@@ -40,7 +40,7 @@ public class VideojuegoService {
         videojuego.setFechaLanzamiento(dto.fechaLanzamiento());
         videojuego.setEstudio(estudio);
         videojuego.setDetallesPlataforma(dto.detallesPlataforma());
-        return mapToDTO(videojuegoRepository.save(videojuego));
+        return mapToDTO(videojuegoRepository.save(videojuego));                // IMPORTANTE EL "SAVE" no create
     }
 
     @Transactional
@@ -56,7 +56,7 @@ public class VideojuegoService {
         videojuego.setFechaLanzamiento(dto.fechaLanzamiento());
         videojuego.setEstudio(estudio);
         videojuego.setDetallesPlataforma(dto.detallesPlataforma());
-        return mapToDTO(videojuegoRepository.save(videojuego));
+        return mapToDTO(videojuegoRepository.save(videojuego));                // IMPORTANTE EL "SAVE" no create
     }
 
     @Transactional

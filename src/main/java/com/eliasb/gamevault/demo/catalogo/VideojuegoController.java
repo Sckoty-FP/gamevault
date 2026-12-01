@@ -18,13 +18,13 @@ import org.springframework.data.domain.Pageable;
 import java.util.List;
 import java.util.Map;
 
-@RestController
-@RequestMapping("/api/v1/videojuegos")
+@RestController                                   // Clase recibe peticiones y serializa respuestas HTTP
+@RequestMapping("/api/v1/videojuegos")         // RUTA metodos del controlador
 @RequiredArgsConstructor
 public class VideojuegoController {
     private final VideojuegoService videojuegoService;
 
-    @GetMapping("/{id}")
+    @GetMapping("/{id}")                                                            //Verbo GET + ruta variable
     public ResponseEntity<VideojuegoResponseDTO> getById(@PathVariable Long id) {
         return ResponseEntity.ok(videojuegoService.findById(id));
     }

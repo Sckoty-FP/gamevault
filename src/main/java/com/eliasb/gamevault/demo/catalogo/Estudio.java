@@ -6,19 +6,21 @@ import lombok.Setter;
 import java.util.ArrayList;
 import java.util.List;
 
-@Entity
-@Table(name = "estudio")
+@Entity                    //Identifica que es una tabla con base de datos
+@Table(name = "estudio")   //Nombre de la tabla
 @Getter
 @Setter
 public class Estudio {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id                                                       //Identifica que sera el ID
+    @GeneratedValue(strategy = GenerationType.IDENTITY)      //Como se genera el ID
     private Long id;
 
     private String nombre;
     private String pais;
 
-    @OneToMany(mappedBy = "estudio", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Videojuego> videojuegos = new ArrayList<>();
+
+    @OneToMany(mappedBy = "estudio",    // ← debe coincidir exactamente que en la clase hijo. %%%
+            cascade = CascadeType.ALL, orphanRemoval = true)       // cascade ALL: guardar, actualizar o borrar el estudio se aplica también a sus videojuegos
+    private List<Videojuego> videojuegos = new ArrayList<>();                               // orphanRemoval: al quitar un videojuego de esta lista, se borra de la BD.
 }

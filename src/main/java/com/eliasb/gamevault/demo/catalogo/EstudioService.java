@@ -22,7 +22,7 @@ public class EstudioService {
                 .map(this::mapToDTO)
                 .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND, "Estudio no encontrado"));
     }
-    @Transactional(readOnly = true)
+    @Transactional(readOnly = true)             // con esto indicamos a sprint readyOnly que no hay transacciones, solo lectura
     public List<EstudioResponseDTO> findAll() {
         return estudioRepository.findAll()
                 .stream()

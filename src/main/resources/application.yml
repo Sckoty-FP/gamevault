@@ -1,3 +1,10 @@
 spring:
   application:
     name: gamevault
+logging:
+  level:
+    org.springframework.security: DEBUG
+management:
+  endpoint:
+    health:
+      show-details: always
