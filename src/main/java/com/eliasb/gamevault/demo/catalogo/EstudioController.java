@@ -15,17 +15,17 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@RestController
-@RequestMapping("/api/v1/estudios")
-@RequiredArgsConstructor
+@RestController                                        // [5.1] devuelve JSON
+@RequestMapping("/api/v1/estudios")                 // [5.1] ruta base
+@RequiredArgsConstructor                              // [5.1]
 public class EstudioController {
-    private final EstudioService estudioService;
+    private final EstudioService estudioService;      // [5.2] inyección
 
     @Operation(summary = "Listar todos los estudios")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Lista de estudios (puede estar vacía)")
     })
-    @GetMapping
+    @GetMapping                                    // [5.3] lista   GET devuelve List con service.findAll()
     public ResponseEntity<List<EstudioResponseDTO>>
     getAll() {
         return ResponseEntity.ok(
@@ -36,7 +36,7 @@ public class EstudioController {
             @ApiResponse(responseCode = "200", description = "Estudio encontrado"),
             @ApiResponse(responseCode = "404", description = "No existe ningún estudio con ese id")
     })
-    @GetMapping("/{id}")
+    @GetMapping("/{id}")                                    // [5.4] por id, 404 si no existe
     public ResponseEntity<EstudioResponseDTO> getById(@PathVariable Long id) {
         return ResponseEntity.ok(estudioService.findById(id));
     }
@@ -45,20 +45,20 @@ public class EstudioController {
             @ApiResponse(responseCode = "201", description = "Estudio creado correctamente"),
             @ApiResponse(responseCode = "400", description = "El cuerpo de la petición no supera las validaciones")
     })
-    @PostMapping
+    @PostMapping                                        // [5.5] crear, devuelve 201
     public ResponseEntity<EstudioResponseDTO> create(
             @Valid @RequestBody EstudioCreateDTO dto) {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(estudioService.create(dto));
     }
-    @Operation(summary = "Actualizar un estudio existente")
+    @Operation(summary = "Actualizar un estudio existente")              // [5.8] Swagger: documenta cada endpoint
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Estudio actualizado correctamente"),
             @ApiResponse(responseCode = "400", description = "El cuerpo de la petición no supera las validaciones"),
             @ApiResponse(responseCode = "404", description = "No existe ningún estudio con ese id")
     })
-    @PutMapping("/{id}")
+    @PutMapping("/{id}")                             // [5.6] actualizar, devuelve 200 necesita ID de lo que actualizara
     public ResponseEntity<EstudioResponseDTO> update(
             @PathVariable Long id,
             @Valid @RequestBody EstudioCreateDTO dto) {
@@ -70,7 +70,7 @@ public class EstudioController {
             @ApiResponse(responseCode = "204", description = "Estudio borrado correctamente"),
             @ApiResponse(responseCode = "404", description = "No existe ningún estudio con ese id")
     })
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/{id}")                             // [5.7] borrar, devuelve 204 sin cuerpo Necesita ID.
     public ResponseEntity<Void> delete(
             @PathVariable Long id) {
         estudioService.delete(id);
@@ -88,7 +88,7 @@ public class EstudioController {
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Ranking completo, con la posición de cada estudio ya calculada")
     })
-    @GetMapping("/ranking-con-posicion")
+    @GetMapping("/ranking-con-posicion")                               // [5.9] endpoint extra: llama a una consulta del service
     public ResponseEntity<List<EstudioRankingConPosicionDTO>> getRankingConPosicion() {
         return ResponseEntity.ok(estudioService.obtenerRankingConPosicion());
     }

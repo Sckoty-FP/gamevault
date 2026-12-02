@@ -23,55 +23,55 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@WebMvcTest(EstudioController.class)
-@AutoConfigureMockMvc(addFilters = false)
+@WebMvcTest(EstudioController.class)           // [7.1] arranca solo la parte web de este controller
+@AutoConfigureMockMvc(addFilters = false)         // [7.2] sin seguridad (los filtros apagados)
 public class EstudioControllerTest {
 
     @Autowired
-    private MockMvc mockMvc;
+    private MockMvc mockMvc;                  // [7.3] simula las peticiones
 
     @MockitoBean
-    private EstudioService estudioService;
+    private EstudioService estudioService;             // [7.4] service falso, no toca la base de datos
 
 
     @Test
     void getAll_DebeDevolverListaEstudios() throws Exception {
         var dto = new EstudioResponseDTO(1L, "SckotyGames", "España");
-        when(estudioService.findAll()).thenReturn(List.of(dto));
+        when(estudioService.findAll()).thenReturn(List.of(dto));                             // [7.5] lo que devuelve el service falso
 
-        mockMvc.perform(get("/api/v1/estudios"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].nombre").value("SckotyGames"));
+        mockMvc.perform(get("/api/v1/estudios"))                                      // [7.6] hago la petición
+                .andExpect(status().isOk())                                                        // [7.7] espero 200
+                .andExpect(jsonPath("$[0].nombre").value("SckotyGames"));        // [7.7] el primero de la lista
 
     }
-
+                // en los ID colocar "L" de Long.
     @Test
     void getById_DebeDevolver404_CuandoNoExiste() throws Exception {
-        when(estudioService.findById(999L))
+        when(estudioService.findById(999L))                                                    // [7.5] el service falso lanza un 404
                 .thenThrow(new ResponseStatusException(HttpStatus.NOT_FOUND, "Estudio no encontrado"));
 
-        mockMvc.perform(get("/api/v1/estudios/999"))
-                .andExpect(status().isNotFound());
+        mockMvc.perform(get("/api/v1/estudios/999"))                               // [7.6]
+                .andExpect(status().isNotFound());                                               // [7.7] espero 404
     }
 
     @Test
     void create_DebeDevolver201() throws Exception {
         var respuesta = new EstudioResponseDTO(1L, "SckotyGames", "España");
-        when(estudioService.create(any())).thenReturn(respuesta);
+        when(estudioService.create(any())).thenReturn(respuesta);                              // [7.5] any(): me da igual el DTO que llegue
         String json = """
             {
               "nombre": "SckotyGames",
               "pais": "España"
             }
-            """;
-        mockMvc.perform(post("/api/v1/estudios")
+            """;                                                                            // cuerpo que mando
+        mockMvc.perform(post("/api/v1/estudios")                                  // [7.6] POST con cuerpo
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json))
-                .andExpect(status().isCreated());
+                .andExpect(status().isCreated());                                           // [7.7] espero 201
     }
     @Test
     void update_DebeDevolver200() throws Exception {
-        var respuesta = new EstudioResponseDTO(1L,"SckotyGames", "España" );
+        var respuesta = new EstudioResponseDTO(1L,"SckotyGames", "España" );      // [7.6] PUT con id en la ruta
         when(estudioService.update(eq(1L), any())).thenReturn(respuesta);
         String json = """
             {
@@ -82,12 +82,12 @@ public class EstudioControllerTest {
         mockMvc.perform(put("/api/v1/estudios/1")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json))
-                .andExpect(status().isOk());
+                .andExpect(status().isOk());                                              // [7.7] espero 200
     }
     @Test
-    void delete_DebeDevolver204() throws Exception {
-        mockMvc.perform(delete("/api/v1/estudios/1"))
-                .andExpect(status().isNoContent());
+    void delete_DebeDevolver204() throws Exception {                              // sin when(): el service falso no hace nada
+        mockMvc.perform(delete("/api/v1/estudios/1"))                  // [7.6]
+                .andExpect(status().isNoContent());                             // [7.7] espero 204
 
     }
 }

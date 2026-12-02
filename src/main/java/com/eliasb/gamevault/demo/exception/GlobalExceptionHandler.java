@@ -19,10 +19,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-@RestControllerAdvice
+@RestControllerAdvice                                                // [8.1] vigila todos los controllers
 public class GlobalExceptionHandler {
 
-    // Handler 1 — un DTO con @Valid que no cumple sus anotaciones
+    // Handler 1 — un DTO con @Valid que no cumple sus anotaciones                        [8.5]
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponse> handleValidationExceptions(
             MethodArgumentNotValidException ex, HttpServletRequest request) {
@@ -73,19 +73,19 @@ public class GlobalExceptionHandler {
     }
 
     // Handler 4 — una restricción que solo existe en la base de datos (una clave foránea, por ejemplo)
-    @ExceptionHandler(DataIntegrityViolationException.class)
+    @ExceptionHandler(DataIntegrityViolationException.class)                            // [8.2] este método coge esta excepción
     public ResponseEntity<ErrorResponse> handleDataIntegrityViolationException(
             DataIntegrityViolationException ex, HttpServletRequest request) {
 
-        ErrorResponse response = new ErrorResponse(
+        ErrorResponse response = new ErrorResponse(                                       // [8.3] el JSON del error
                 LocalDateTime.now().toString(), 409, "Conflicto de datos",
                 "La operación viola una restricción de la base de datos (una referencia que no existe, un registro del que aún dependen otros, un valor duplicado, etc.)",
                 request.getRequestURI()
         );
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(response);
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(response);  // [8.4] el código HTTP real
     }
 
-    // Handler 5 — la red de seguridad final, para cualquier otra excepción no prevista
+    // Handler 5 — la red de seguridad final, para cualquier otra excepción no prevista              [8.6]
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleGenericException(
             Exception ex, HttpServletRequest request) {

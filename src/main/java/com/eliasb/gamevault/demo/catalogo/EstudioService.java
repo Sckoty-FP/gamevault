@@ -12,11 +12,11 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
-@Service
-@RequiredArgsConstructor
+@Service                            // [4.1]
+@RequiredArgsConstructor            // [4.1] Lombok crea el constructor con los campos final
 public class EstudioService {
-    private final EstudioRepository estudioRepository;
-    @Transactional(readOnly = true)
+    private final EstudioRepository estudioRepository;      // [4.2] solo este: Estudio es el lado "uno", no depende de nadie
+    @Transactional(readOnly = true)                   // [4.3] solo lee readOnly en todos los FindById y find ALl los GET.
     public EstudioResponseDTO findById(Long id) {
         return estudioRepository.findById(id)
                 .map(this::mapToDTO)
@@ -29,7 +29,7 @@ public class EstudioService {
                 .map(this::mapToDTO)
                 .toList();
     }
-    @Transactional
+    @Transactional                                               // [4.4] crear
     public EstudioResponseDTO create(EstudioCreateDTO dto) {
         Estudio estudio = new Estudio();
         estudio.setNombre(dto.nombre());

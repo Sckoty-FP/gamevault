@@ -2,8 +2,41 @@
 
 //docker exec -it devcontainer-postgres-1 psql -U gamevault_user -d gamevault_db SQL //
 
+// Swagger (en el navegador):  http://localhost:8080/documentacion
 
 /*  sacar token para admin:
 curl -s -X POST http://localhost:8080/api/v1/auth/login \
 -H "Content-Type: application/json" \
 -d '{"username":"admin","password":"admin123"}'     */
+
+//   ADMIN_TOKEN=" "
+
+
+
+
+/* CUerpo json
+{
+  "titulo": "Juego Nuevo",
+  "precio": 19.99,
+  "fechaLanzamiento": "2024-05-10",
+  "estudioId": 1,
+  "detallesPlataforma": {
+    "steam": { "idApp": 123 }
+  }
+}
+
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+

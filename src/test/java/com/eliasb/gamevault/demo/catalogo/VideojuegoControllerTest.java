@@ -40,13 +40,13 @@ class VideojuegoControllerTest {
     @Test
     void getAll_DebeDevolverVideojuegosPaginados() throws Exception {
         var dto = new VideojuegoResponseDTO(1L, "Hades", new BigDecimal("24.99"), LocalDate.of(2020, 9, 17), "Supergiant Games", Map.of());
-        Page<VideojuegoResponseDTO> pagina = new PageImpl<>(List.of(dto));
+        Page<VideojuegoResponseDTO> pagina = new PageImpl<>(List.of(dto));                // la lista va dentro de una página
 
-        when(videojuegoService.findAllPaginated(any(), any())).thenReturn(pagina);
+        when(videojuegoService.findAllPaginated(any(), any())).thenReturn(pagina);             // [7.5] any() dos veces: el filtro y la página
 
-        mockMvc.perform(get("/api/v1/videojuegos"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.content[0].titulo").value("Hades"));
+        mockMvc.perform(get("/api/v1/videojuegos"))                                  // [7.6]
+                .andExpect(status().isOk())                                                         // [7.7]
+                .andExpect(jsonPath("$.content[0].titulo").value("Hades"));     // [7.7] en una página, la lista está en content
     }
 
     @Test

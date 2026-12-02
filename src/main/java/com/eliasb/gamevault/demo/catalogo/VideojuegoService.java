@@ -15,13 +15,13 @@ import org.springframework.data.domain.Pageable;
 import java.util.List;
 
 
-@Service
-@RequiredArgsConstructor
+@Service                                          // [4.1] clase de lógica de negocio
+@RequiredArgsConstructor                            // [4.1] Lombok crea el constructor, Spring inyecta los repository
 public class VideojuegoService {
-    private final VideojuegoRepository videojuegoRepository;
-    private final EstudioRepository estudioRepository;
+    private final VideojuegoRepository videojuegoRepository;        // [4.2] inyección: Spring lo crea y lo entrega por el constructor
+    private final EstudioRepository estudioRepository;              // [4.2] también el del padre (FK): hay que buscar el estudio antes de guardar el juego
 
-    @Transactional(readOnly = true)
+    @Transactional(readOnly = true)                //FindByID o FinedAll solo leeran.
     public VideojuegoResponseDTO findById(Long id) {
         return videojuegoRepository.findById(id)
                 .map(this::mapToDTO)
@@ -29,18 +29,18 @@ public class VideojuegoService {
     }
 
 
-    @Transactional
-    public VideojuegoResponseDTO create(VideojuegoCreateDTO dto) {
+    @Transactional               //Modifica Algo                         // [4.3] solo lee
+    public VideojuegoResponseDTO create(VideojuegoCreateDTO dto) {          // [4.4] crear
         Estudio estudio = estudioRepository
                 .findById(dto.estudioId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Estudio no encontrado"));
         Videojuego videojuego = new Videojuego();
-        videojuego.setTitulo(dto.titulo());
+        videojuego.setTitulo(dto.titulo());                                    // [4.4] busca el padre
         videojuego.setPrecio(dto.precio());
         videojuego.setFechaLanzamiento(dto.fechaLanzamiento());
-        videojuego.setEstudio(estudio);
+        videojuego.setEstudio(estudio);                                            // [4.4] enlaza con el padre
         videojuego.setDetallesPlataforma(dto.detallesPlataforma());
-        return mapToDTO(videojuegoRepository.save(videojuego));                // IMPORTANTE EL "SAVE" no create
+        return mapToDTO(videojuegoRepository.save(videojuego));                // [4.4] IMPORTANTE EL "SAVE" no create
     }
 
     @Transactional
@@ -59,15 +59,15 @@ public class VideojuegoService {
         return mapToDTO(videojuegoRepository.save(videojuego));                // IMPORTANTE EL "SAVE" no create
     }
 
-    @Transactional
-    public void delete(Long id) {
-        if (!videojuegoRepository.existsById(id)) {
+    @Transactional                                                    // [4.6] borrar
+    public void delete(Long id) {                                       // siempre void delete.
+        if (!videojuegoRepository.existsById(id)) {                     // [4.6] 404 si no existe
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "VideoJuego no encontrado");
         }
         videojuegoRepository.deleteById(id);
     }
 
-    private VideojuegoResponseDTO mapToDTO(Videojuego v) {
+    private VideojuegoResponseDTO mapToDTO(Videojuego v) {          // [4.7] entidad -> DTO de respuesta
         return new VideojuegoResponseDTO(
                 v.getId(), v.getTitulo(), v.getPrecio(), v.getFechaLanzamiento(), v.getEstudio().getNombre(), v.getDetallesPlataforma()
         );

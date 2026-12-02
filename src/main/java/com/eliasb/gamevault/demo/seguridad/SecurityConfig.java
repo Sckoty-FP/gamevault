@@ -27,7 +27,7 @@ import org.springframework.security.web.access.AccessDeniedHandler;
 import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
 
-@Configuration
+@Configuration                  //Importante para declarar que es de configuracion
 public class SecurityConfig {
 
     @Bean
@@ -35,18 +35,18 @@ public class SecurityConfig {
         return http
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.POST, "/api/v1/auth/register", "/api/v1/auth/login").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/v1/auth/me").authenticated()
-                        .requestMatchers(HttpMethod.GET, "/api/v1/videojuegos/", "/api/v1/videojuegos/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/v1/estudios/", "/api/v1/estudios/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/v1/videojuegos/descuento/*", "/api/v1/estudios/ajustar-precio/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.POST, "/api/v1/videojuegos", "/api/v1/estudios").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.PUT, "/api/v1/videojuegos/**", "/api/v1/estudios/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.DELETE, "/api/v1/videojuegos/**", "/api/v1/estudios/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/auth/register", "/api/v1/auth/login").permitAll()        // [6.2] público
+                        .requestMatchers(HttpMethod.GET, "/api/v1/auth/me").authenticated()                                   // [6.5] solo con login
+                        .requestMatchers(HttpMethod.GET, "/api/v1/videojuegos/", "/api/v1/videojuegos/**").permitAll()         // [6.2] leer es público
+                        .requestMatchers(HttpMethod.GET, "/api/v1/estudios/", "/api/v1/estudios/**").permitAll()                            //   hasAnyRole("ADMIN", "USER"). Dos user pueden.
+                        .requestMatchers(HttpMethod.POST, "/api/v1/videojuegos/descuento/*", "/api/v1/estudios/ajustar-precio/**").hasRole("ADMIN")  // [6.3] solo admin
+                        .requestMatchers(HttpMethod.POST, "/api/v1/videojuegos", "/api/v1/estudios").hasRole("ADMIN")              // [6.3] crear: solo admin
+                        .requestMatchers(HttpMethod.PUT, "/api/v1/videojuegos/**", "/api/v1/estudios/**").hasRole("ADMIN")              // [6.4] con /** por el id
+                        .requestMatchers(HttpMethod.DELETE, "/api/v1/videojuegos/**", "/api/v1/estudios/**").hasRole("ADMIN")           // [6.4] con /** por el id
                         .requestMatchers("/error").permitAll()
-                        .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/documentacion").permitAll()
+                        .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/documentacion").permitAll()                   // Swagger público
                         .requestMatchers(HttpMethod.GET, "/actuator/health").permitAll()
-                        .anyRequest().denyAll()
+                        .anyRequest().denyAll()                                                                                      // [6.1] lo demás, bloqueado
                 )
                 .exceptionHandling(exceptions -> exceptions  //Llamado a ErrorResponseAutenticationENtryPoint.
                         .authenticationEntryPoint(authenticationEntryPoint)
@@ -65,10 +65,10 @@ public class SecurityConfig {
         return PasswordEncoderFactories.createDelegatingPasswordEncoder();
     }
 
-    @Value("${gamevault.jwt.secret}")
+    @Value("${gamevault.jwt.secret}")       // lee la clave con la que se firman los tokens desde la configuración (gamevault.jwt.secret)
     private String jwtSecret;
 
-    @Bean
+    @Bean                                     //crea el token firmado. Lo usa JwtService al hacer login.
     public JwtEncoder jwtEncoder() {
         return new NimbusJwtEncoder(new ImmutableSecret<>(jwtSecret.getBytes(StandardCharsets.UTF_8)));
     }
