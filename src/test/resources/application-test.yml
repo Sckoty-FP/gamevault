@@ -9,6 +9,8 @@ spring:
 gamevault:
   admin:
     password: admintest123
+  moderador:
+    password: mod12345
   jwt:
     secret: un-secreto-de-test-de-al-menos-32-caracteres-largo
     expiration-minutes: 60

@@ -42,8 +42,7 @@ public class EstudioControllerTest {
         mockMvc.perform(get("/api/v1/estudios"))                                      // [7.6] hago la petición
                 .andExpect(status().isOk())                                                        // [7.7] espero 200
                 .andExpect(jsonPath("$[0].nombre").value("SckotyGames"));        // [7.7] el primero de la lista
-
-    }
+    }                                       // Sin conten. es una LISTA.
                 // en los ID colocar "L" de Long.
     @Test
     void getById_DebeDevolver404_CuandoNoExiste() throws Exception {
@@ -69,6 +68,16 @@ public class EstudioControllerTest {
                         .content(json))
                 .andExpect(status().isCreated());                                           // [7.7] espero 201
     }
+
+    @Test
+    void create_DebeDevolver400_CuandoNombreVacio () throws  Exception {
+        String json = """
+        { "nombre": "", "pais": "España" }
+        """;
+        mockMvc.perform(post("/api/v1/estudios").contentType(MediaType.APPLICATION_JSON).content(json))
+                .andExpect(status().isBadRequest());
+    }
+
     @Test
     void update_DebeDevolver200() throws Exception {
         var respuesta = new EstudioResponseDTO(1L,"SckotyGames", "España" );      // [7.6] PUT con id en la ruta
@@ -84,6 +93,24 @@ public class EstudioControllerTest {
                         .content(json))
                 .andExpect(status().isOk());                                              // [7.7] espero 200
     }
+
+    @Test
+    void update_DebeDevolver404_NoEncuentra() throws Exception { 
+        when(estudioService.update(eq(999L), any()))
+        .thenThrow(new ResponseStatusException(HttpStatus.NOT_FOUND, "Videojuego no encontrado"));
+        String json = """
+        {
+          "nombre": "SckotyGames",
+          "pais": "España"
+        }
+        """;
+        mockMvc.perform(put("/api/v1/estudios/999")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isNotFound());
+    }
+
+
     @Test
     void delete_DebeDevolver204() throws Exception {                              // sin when(): el service falso no hace nada
         mockMvc.perform(delete("/api/v1/estudios/1"))                  // [7.6]

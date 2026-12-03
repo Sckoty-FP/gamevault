@@ -81,11 +81,15 @@ public class VideojuegoService {
                 .and(VideojuegoSpecifications.precioMenorOIgualA(filtro.precioMax()))
                 .and(VideojuegoSpecifications.perteneceAlEstudio(filtro.estudioId()))
                 .and(VideojuegoSpecifications.disponibleEnPlataforma(filtro.plataforma()))
-                .and(VideojuegoSpecifications.conIdAppSwitch(filtro.idAppSwitch()));
+                .and(VideojuegoSpecifications.conIdAppSwitch(filtro.idAppSwitch()))
+                .and(VideojuegoSpecifications.lanzadoDesde(filtro.fechaDesde()));
 
         return videojuegoRepository.findAll(spec, pageable)
                 .map(this::mapToDTO);
     }
+    // .and(VideojuegoSpecifications.lanzadoDesde(filtro.fechaDesde()))
+    //                                  ^ nombre del método     ^ campo del DTO de filtro
+
     @Transactional(readOnly = true)
     public List<VideojuegoResponseDTO> buscarPorEstudio(String nombreEstudio) {
         return videojuegoRepository.buscarPorNombreDeEstudio(nombreEstudio).stream()

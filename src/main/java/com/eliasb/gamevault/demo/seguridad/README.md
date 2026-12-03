@@ -21,6 +21,14 @@ Se cambia lo último de la línea:
 - **: los tramos que sean, también ninguno (/videojuegos/**)
 
 ## Rol nuevo
+- Paso 1. RolUsuario.java
+- Añade MODERADOR al enum:
+- Paso 2. UsuariosSeed.java
+- Arriba, debajo del @Value del admin, añade:
+- Paso 3. src/main/resources/application-dev-local.yml
+- Debajo de admin:, al mismo nivel, añade:
+- Paso 4. SecurityConfig.java
+- Busca la regla que quieras darle al ROL:
 1. Añadirlo al enum RolUsuario.
 2. Usarlo en la regla: hasRole("MODERADOR").
 3. Si hace falta un usuario con ese rol, crearlo en UsuariosSeed. El /register siempre crea USER.
@@ -40,3 +48,7 @@ Login -> JwtService crea el token -> el cliente lo manda en cada petición -> el
 - El admin lo crea UsuariosSeed al arrancar.
 - Sin sesiones ni cookies (STATELESS), por eso no hace falta CSRF.
 - Las contraseñas se guardan con hash, nunca en claro.
+
+- ERROR NUEVO ROL: 2. Borrar la tabla y dejar que se cree de nuevo (más rápido si no te importan los datos).
+
+docker exec -it devcontainer-postgres-1 psql -U gamevault_user -d gamevault_db -c "DROP TABLE usuarios;"

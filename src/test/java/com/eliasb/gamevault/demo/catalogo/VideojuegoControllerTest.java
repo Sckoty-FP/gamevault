@@ -47,7 +47,7 @@ class VideojuegoControllerTest {
         mockMvc.perform(get("/api/v1/videojuegos"))                                  // [7.6]
                 .andExpect(status().isOk())                                                         // [7.7]
                 .andExpect(jsonPath("$.content[0].titulo").value("Hades"));     // [7.7] en una página, la lista está en content
-    }
+    }                                     //$.content por que es una PAGINA.
 
     @Test
     void getById_DebeDevolver404_CuandoNoExiste() throws Exception {

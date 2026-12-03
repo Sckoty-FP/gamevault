@@ -28,6 +28,8 @@ public class VideojuegoController {
     public ResponseEntity<VideojuegoResponseDTO> getById(@PathVariable Long id) {
         return ResponseEntity.ok(videojuegoService.findById(id));
     }
+
+
     @Operation(summary = "Crear un videojuego nuevo")                          // [5.8] Swagger: solo documentación
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Videojuego creado correctamente"),
@@ -41,6 +43,8 @@ public class VideojuegoController {
                 .status(HttpStatus.CREATED)
                 .body(videojuegoService.create(dto));
     }
+
+
     @Operation(summary = "Actualizar un videojuego existente")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Videojuego actualizado correctamente"),
@@ -54,6 +58,8 @@ public class VideojuegoController {
         return ResponseEntity.ok(
                 videojuegoService.update(id, dto));
     }
+
+
     @Operation(summary = "Borrar un videojuego")
     @ApiResponses({
             @ApiResponse(responseCode = "204", description = "Videojuego borrado correctamente"),
@@ -77,6 +83,8 @@ public class VideojuegoController {
     ) {
         return ResponseEntity.ok(videojuegoService.findAllPaginated(filtro, pageable));
     }
+
+
     @Operation(summary = "Listar los videojuegos publicados por un estudio, buscando por su nombre exacto")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Videojuegos del estudio indicado (vacía si no tiene ninguno, o si el nombre no existe)")
@@ -85,6 +93,8 @@ public class VideojuegoController {
     public ResponseEntity<List<VideojuegoResponseDTO>> getPorEstudio(@PathVariable String nombre) {
         return ResponseEntity.ok(videojuegoService.buscarPorEstudio(nombre));
     }
+
+
     @Operation(summary = "Aplicar un descuento del 10% a todos los videojuegos de un estudio")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Descuento aplicado; el cuerpo indica cuántos videojuegos se han visto afectados")
@@ -94,6 +104,8 @@ public class VideojuegoController {
         int actualizados = videojuegoService.aplicarDescuento(estudioId);
         return ResponseEntity.ok(Map.of("videojuegosActualizados", actualizados));
     }
+
+
     @Operation(summary = "Filtrar videojuegos por plataforma, con SQL nativo (jsonb_exists)")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Videojuegos que tienen esa plataforma en detallesPlataforma")
@@ -102,6 +114,8 @@ public class VideojuegoController {
     public ResponseEntity<List<VideojuegoResponseDTO>> getPorPlataformaNativa(@RequestParam String plataforma) {
         return ResponseEntity.ok(videojuegoService.buscarPorPlataformaNativo(plataforma));
     }
+
+    
     @Operation(summary = "Filtrar videojuegos por idApp de Switch, con SQL nativo (ruta anidada)")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Videojuegos cuyo detallesPlataforma.switch.idApp coincide exactamente")

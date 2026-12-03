@@ -41,7 +41,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/v1/estudios/", "/api/v1/estudios/**").permitAll()                            //   hasAnyRole("ADMIN", "USER"). Dos user pueden.
                         .requestMatchers(HttpMethod.POST, "/api/v1/videojuegos/descuento/*", "/api/v1/estudios/ajustar-precio/**").hasRole("ADMIN")  // [6.3] solo admin
                         .requestMatchers(HttpMethod.POST, "/api/v1/videojuegos", "/api/v1/estudios").hasRole("ADMIN")              // [6.3] crear: solo admin
-                        .requestMatchers(HttpMethod.PUT, "/api/v1/videojuegos/**", "/api/v1/estudios/**").hasRole("ADMIN")              // [6.4] con /** por el id
+                        .requestMatchers(HttpMethod.PUT, "/api/v1/videojuegos/**", "/api/v1/estudios/**").hasAnyRole("ADMIN", "MODERADOR")              // [6.4] con /** por el id
                         .requestMatchers(HttpMethod.DELETE, "/api/v1/videojuegos/**", "/api/v1/estudios/**").hasRole("ADMIN")           // [6.4] con /** por el id
                         .requestMatchers("/error").permitAll()
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/documentacion").permitAll()                   // Swagger público

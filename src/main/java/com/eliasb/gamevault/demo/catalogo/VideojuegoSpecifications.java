@@ -2,6 +2,7 @@ package com.eliasb.gamevault.demo.catalogo;
 
 import org.springframework.data.jpa.domain.Specification;
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 public final class VideojuegoSpecifications {
 
@@ -83,6 +84,17 @@ public final class VideojuegoSpecifications {
                                 criteriaBuilder.literal("idApp")
                         ), idApp
                 );
+    }
+
+    public static Specification<Videojuego> lanzadoDesde(LocalDate fechaDesde) {
+        if (fechaDesde == null) {
+            return Specification.unrestricted();
+        }
+
+        return (root, query, criteriaBuilder) ->
+                criteriaBuilder.greaterThanOrEqualTo(
+                        root.get("fechaLanzamiento"),  //Como en la Clase.
+                        fechaDesde);
     }
     
 }
